@@ -117,7 +117,7 @@ class SGDataLoader:
         smaller, and the 3-second sleep between tickers keeps us well inside
         the allowed request cadence.
         """
-        end   = pd.Timestamp.today()
+        end   = pd.Timestamp.today() + pd.DateOffset(days=1)
         start = end - pd.DateOffset(years=HISTORY_YEARS)
 
         series: dict[str, pd.Series] = {}

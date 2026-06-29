@@ -224,6 +224,7 @@ def plot_interactive_evaluation(
     agent_nav,
     benchmark_nav,
     weights_matrix,
+    persona: str = None,
     save: bool = True,
 ) -> None:
     """
@@ -295,8 +296,13 @@ def plot_interactive_evaluation(
 
     # ── Layout ────────────────────────────────────────────────────────────────
 
+    title_text = (
+        f"RL Portfolio Agent [{persona}] — Out-of-Sample Evaluation (Interactive)"
+        if persona else
+        "RL Portfolio Agent — Out-of-Sample Evaluation (Interactive)"
+    )
     fig.update_layout(
-        title="RL Portfolio Agent — Out-of-Sample Evaluation (Interactive)",
+        title=title_text,
         template="plotly_dark",
         hovermode="x unified",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
@@ -351,4 +357,5 @@ if __name__ == "__main__":
     eval_dates     = weights_df.index
     eval_agent_nav = nav_rl.reindex(eval_dates).values
     eval_bench_nav = nav_bench.reindex(eval_dates).values
-    plot_interactive_evaluation(eval_dates, eval_agent_nav, eval_bench_nav, weights_df.values)
+    persona = config.get("experiment_name") if config else None
+    plot_interactive_evaluation(eval_dates, eval_agent_nav, eval_bench_nav, weights_df.values, persona=persona)
